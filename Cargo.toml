@@ -1,0 +1,35 @@
+[package]
+name = "hrtf-pack"
+version = "0.1.0"
+edition = "2024"
+description = "Lossless compression for ring-gridded HRIR sets (adaptive least-squares prediction + range coding)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/novacrazy/hrtf-pack"
+publish = false
+
+[features]
+default = []
+# Encoder (lag search, packer). The decoder is always available.
+encode = []
+# Embeds the packed MIT KEMAR (normal pinna) set.
+mit-kemar = []
+# The `hrtfopt` command-line packer (SOFA in, tuned .hrtp out).
+cli = ["encode", "dep:sofar", "dep:argh", "dep:rustfft"]
+
+[dependencies]
+thiserror = "2"
+sofar = { version = "0.3", default-features = false, optional = true }
+argh = { version = "0.1", optional = true }
+rustfft = { version = "6.4", optional = true }
+
+[[example]]
+name = "pack"
+required-features = ["encode"]
+
+[[bin]]
+name = "hrtfopt"
+path = "src/bin/hrtfopt/main.rs"
+required-features = ["cli"]
+
+[profile.test]
+opt-level = 3
